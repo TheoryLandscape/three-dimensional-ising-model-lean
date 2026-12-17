@@ -100,7 +100,7 @@ leanOptions.warningAsError = true
 
 [[lean_lib]]
 name = "UniqueCFT"
-globs = ["UniqueCFT.Comparator.Unique"]
+globs = ["UniqueCFT.+"]
 leanOptions.autoImplicit = false
 leanOptions.relaxedAutoImplicit = false
 leanOptions.warningAsError = true
