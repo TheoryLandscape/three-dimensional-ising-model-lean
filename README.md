@@ -8,7 +8,7 @@ For every critical free state of the zero-field nearest-neighbor Ising model on 
 
 ## Read the proof
 
-The sole target is . The [interface](UniqueCFT/Model/Interface.lean) expresses the conclusion using the definitions in the [statement repository](https://github.com/TheoryLandscape/three-dimensional-ising-model/tree/617ae04d382f30973fb78be89505f12143cf7a9d). The [main proof](UniqueCFT/Model/UniqueLimit.lean) combines the [endpoint comparison](UniqueCFT/Model/AngularEndpoint.lean) with [local rigidity](UniqueCFT/Model/Report/Spatial/Hereditary.lean). The [classification argument](UniqueCFT/Limit/Classification.lean) identifies the other nonzero limits and their field units.
+The sole target is `exists_unique_cft_limit`. The [interface](UniqueCFT/Model/Interface.lean) expresses the conclusion using the definitions in the [statement repository](https://github.com/TheoryLandscape/three-dimensional-ising-model/tree/617ae04d382f30973fb78be89505f12143cf7a9d). The [main proof](UniqueCFT/Model/UniqueLimit.lean) combines the [endpoint comparison](UniqueCFT/Model/AngularEndpoint.lean) with [local rigidity](UniqueCFT/Model/Report/Spatial/Hereditary.lean). The [classification argument](UniqueCFT/Limit/Classification.lean) identifies the other nonzero limits and their field units.
 
 ## Build and compare
 
