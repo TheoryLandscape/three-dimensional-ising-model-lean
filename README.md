@@ -1,5 +1,7 @@
 # The three-dimensional Ising model in Lean
 
+**We put both repositories together in a rush, so their architecture is currently a complete mess and will be refactored later.**
+
 [Statement repository](https://github.com/TheoryLandscape/three-dimensional-ising-model/tree/b0f8f6bde4bb6f4f52c6f8f40a605cdbad8f9c8a) · [Ising I](#ising-i) · [Unique conformal scaling limit](#the-unique-conformal-scaling-limit) · [Build and compare](#build-and-compare)
 
 The results concern the critical nearest-neighbor Ising model on the cubic lattice in zero field. The two proof libraries share one Lake project and one [pinned set of definitions](lakefile.toml).
