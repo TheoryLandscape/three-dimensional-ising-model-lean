@@ -1,0 +1,106 @@
+name = "three_dimensional_ising_model_lean"
+version = "0.1.0"
+defaultTargets = ["UniqueCFT"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+
+[[require]]
+name = "GaussianField"
+git = "https://github.com/mrdouglasny/gaussian-field.git"
+rev = "e28a381288f0c6cdd275f9fd84cfb1b20feea957"
+subDir = "."
+
+[[require]]
+name = "three_dimensional_ising_model"
+git = "https://github.com/TheoryLandscape/three-dimensional-ising-model.git"
+rev = "617ae04d382f30973fb78be89505f12143cf7a9d"
+
+[[lean_lib]]
+name = "Code"
+srcDir = "vendor/atlas"
+globs = ["Code.+"]
+leanOptions.autoImplicit = false
+leanOptions.relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "Bochner"
+srcDir = "vendor/bochner"
+globs = ["Bochner.+"]
+leanOptions.autoImplicit = false
+leanOptions.relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "Hilbert6"
+srcDir = "vendor/hilbert6"
+globs = ["Hilbert6.+"]
+leanOptions.autoImplicit = false
+leanOptions.relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "OSReconstruction"
+srcDir = "vendor/os-reconstruction"
+globs = ["OSReconstruction.+"]
+
+[[lean_lib]]
+name = "Solution"
+srcDir = "vendor/os-reconstruction"
+
+[[lean_lib]]
+name = "ResearchAtlas"
+srcDir = "support"
+globs = ["ResearchAtlas.+"]
+leanOptions.autoImplicit = false
+leanOptions.relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "ConstructiveQFT"
+srcDir = "support"
+globs = ["ConstructiveQFT.+"]
+leanOptions.autoImplicit = false
+leanOptions.relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "NonzeroQFT"
+srcDir = "support"
+globs = ["NonzeroQFT.+"]
+leanOptions.autoImplicit = false
+leanOptions.relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "NonGaussianQFT"
+srcDir = "support"
+globs = ["NonGaussianQFT.+"]
+leanOptions.autoImplicit = false
+leanOptions.relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "PositiveFourth"
+srcDir = "support"
+globs = ["PositiveFourth.+"]
+leanOptions.autoImplicit = false
+leanOptions.relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "AtlasTangent"
+srcDir = "support"
+globs = ["AtlasTangent.+"]
+leanOptions.autoImplicit = false
+leanOptions.relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "IsingI"
+srcDir = "support"
+globs = ["IsingI.+"]
+leanOptions.autoImplicit = false
+leanOptions.relaxedAutoImplicit = false
+leanOptions.warningAsError = true
+
+[[lean_lib]]
+name = "UniqueCFT"
+globs = ["UniqueCFT.Comparator.Unique"]
+leanOptions.autoImplicit = false
+leanOptions.relaxedAutoImplicit = false
+leanOptions.warningAsError = true

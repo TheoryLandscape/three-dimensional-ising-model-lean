@@ -1,0 +1,48 @@
+/- Modified for source distribution, 2026-09-10: unused declarations/imports
+and development comments removed; retained mathematical statements unchanged. -/
+module
+
+public import Init
+public import OSReconstruction.Wightman.Reconstruction.WickRotation.OSToWightmanOSIIChapterVIEquation621EndpointRootedSourceIntegral
+public import OSReconstruction.Wightman.Reconstruction.WickRotation.OSToWightmanOSIIChapterVIEquation621RootedSourceIntegral
+public import OSReconstruction.Wightman.Reconstruction.WickRotation.OSToWightmanOSIIChapterVIEquation629Majorant
+public import OSReconstruction.Wightman.Reconstruction.WickRotation.OSToWightmanOSIIChapterVIEquation621RootedGeometry
+public import OSReconstruction.Wightman.Reconstruction.WickRotation.OSToWightmanOSIIChapterVStrictGeneratedRankedBoundedScalarPhysicalCharts
+public import OSReconstruction.Wightman.Reconstruction.WickRotation.OSToWightmanOSIIChapterVIEquation621WeightedDensityDistributionBound
+public import OSReconstruction.Wightman.Reconstruction.WickRotation.OSToWightmanOSIIChapterVIEquation621Recovery
+public import OSReconstruction.Wightman.Reconstruction.WickRotation.OSToWightmanOSIIChapterVIUniformEquation621Seed
+public import OSReconstruction.Wightman.Reconstruction.WickRotation.OSToWightmanOSIIChapterVINormalizedEnvelopeBoundedRankInduction
+public import OSReconstruction.Wightman.Reconstruction.WickRotation.OSToWightmanOSIIChapterVINormalizedEnvelopeWeightedSourceEnvelope
+public import OSReconstruction.Wightman.Reconstruction.WickRotation.OSToWightmanOSIIChapterVStageWideReflectedGramRootedBounds
+public import OSReconstruction.Wightman.Reconstruction.WickRotation.OSToWightmanOSIIChapterVStrictGeneratedRankedReflectedGram
+public import OSReconstruction.Wightman.Reconstruction.WickRotation.OSToWightmanOSIIChapterVIRecursiveSectorAdaptiveShiftHandoff
+
+@[expose] public section
+
+noncomputable section
+
+open Complex Set
+open scoped Classical
+
+namespace OSReconstruction
+namespace OSIIChapterV
+
+open Section43ProductTimeApproximateIdentity
+open Section43ProductTimeApproximateIdentity.AnchoredPacketTimeShellFamilyData
+
+/-- Numerical profile for the complete printed equation-`(6.21)` family.
+The profile is selected before the physical stage, shift, and target. -/
+structure VI2Equation621TargetSeminormProfileData (d : Nat) where
+  spatialSeminorms : Nat -> Finset (Nat × Nat)
+  constant : Nat -> Real
+  constant_nonneg : forall arity, 0 <= constant arity
+
+namespace VI2Equation621TargetSeminormProfileData
+
+namespace BoundData
+
+end BoundData
+
+end VI2Equation621TargetSeminormProfileData
+end OSIIChapterV
+end OSReconstruction
