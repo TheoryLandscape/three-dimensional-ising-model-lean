@@ -1,0 +1,14 @@
+{
+  "challenge_module": "QFTModel.Ising3D.StatisticalMechanics.Challenge",
+  "solution_module": "IsingI.Comparator.StatisticalMechanics",
+  "theorem_names": [
+    "QFTModel.Ising3D.StatisticalMechanics.square_bubble",
+    "QFTModel.Ising3D.StatisticalMechanics.four_point_comparison",
+    "QFTModel.Ising3D.StatisticalMechanics.fourth_cumulant_gap"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

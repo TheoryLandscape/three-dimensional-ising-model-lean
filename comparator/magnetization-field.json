@@ -1,0 +1,17 @@
+{
+  "challenge_module": "QFTModel.Ising3D.QuantumFieldTheory.MagnetizationField.Challenge",
+  "solution_module": "IsingI.Comparator.MagnetizationField",
+  "theorem_names": [
+    "QFTModel.Ising3D.QuantumFieldTheory.MagnetizationField.exists_nonzero_qft_limit",
+    "QFTModel.Ising3D.QuantumFieldTheory.MagnetizationField.exists_nonzero_qft_limit_all_tests",
+    "QFTModel.Ising3D.QuantumFieldTheory.MagnetizationField.every_subsequential_limit_is_qft",
+    "QFTModel.Ising3D.QuantumFieldTheory.MagnetizationField.exists_non_gaussian_qft_limit",
+    "QFTModel.Ising3D.QuantumFieldTheory.MagnetizationField.exists_non_gaussian_qft_limit_all_tests",
+    "QFTModel.Ising3D.QuantumFieldTheory.MagnetizationField.every_subsequential_limit_is_non_gaussian_qft"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

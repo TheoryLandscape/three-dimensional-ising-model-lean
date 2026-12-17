@@ -1,6 +1,6 @@
 name = "three_dimensional_ising_model_lean"
 version = "0.1.0"
-defaultTargets = ["UniqueCFT"]
+defaultTargets = ["IsingI", "UniqueCFT"]
 
 [[require]]
 name = "mathlib"
@@ -16,7 +16,7 @@ subDir = "."
 [[require]]
 name = "three_dimensional_ising_model"
 git = "https://github.com/TheoryLandscape/three-dimensional-ising-model.git"
-rev = "617ae04d382f30973fb78be89505f12143cf7a9d"
+rev = "b0f8f6bde4bb6f4f52c6f8f40a605cdbad8f9c8a"
 
 [[lean_lib]]
 name = "Code"
@@ -92,7 +92,6 @@ leanOptions.relaxedAutoImplicit = false
 
 [[lean_lib]]
 name = "IsingI"
-srcDir = "support"
 globs = ["IsingI.+"]
 leanOptions.autoImplicit = false
 leanOptions.relaxedAutoImplicit = false
