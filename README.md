@@ -58,10 +58,9 @@ lake comparator --config comparator.json
 
 ## Verification status
 
-* **Ising I.** The nine public proof declarations passed incremental Lean compilation. Their statement fingerprints match the challenges, and the axiom check found only `propext`, `Classical.choice` and `Quot.sound`. The proof import check found no challenge or reference module. The two new Comparator configurations await independent replay.
-* **Earlier kernel check.** Lean's default kernel accepted an export of 24 results and their proof dependencies, including the nine underlying Ising I theorems. The public entries above connect those theorems to the stated definitions and quantifiers.
-* **Earlier Comparator check.** An earlier run accepted 16 declarations with the default Lean kernel on macOS outside a Linux sandbox. It covered four variance-normalized field statements, eight supporting field results and four lattice results including SM2 and SM3. That run did not cover the six general and simultaneous-normalization statements or SM1 in the configurations above.
-* **Unique CFT.** Independent Comparator verification of the public target remains pending.
+For [proof `f181b6d`](https://github.com/TheoryLandscape/three-dimensional-ising-model-lean/tree/f181b6dd33b8ff8636f4582de44da539afe36068) against [statements `b0f8f6b`](https://github.com/TheoryLandscape/three-dimensional-ising-model/tree/b0f8f6bde4bb6f4f52c6f8f40a605cdbad8f9c8a), `lake comparator` accepted the **statistical mechanics (3/3)** and **magnetization field (6/6)** solution exports. The **unique CFT limit (1 target)** has **no verdict** after two interruptions under memory pressure and a manual stop.
+
+We recompiled each public entry with cached dependencies and supplied a fresh export via `--solution-from-export`. Both CFT retries also used the pinned challenge export from the same session (`--challenge-from-export`). All runs used Lean's default kernel on macOS without a sandbox (`--inadvisably-no-sandbox`). A clean Linux sandbox run and independent kernel checks remain pending.
 
 ## Source and attribution
 
