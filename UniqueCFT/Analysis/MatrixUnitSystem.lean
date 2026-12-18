@@ -1,7 +1,7 @@
 /-
 Adapted from openai/math, lean/OAI/Analysis/FactorGeneration/MatrixUnits.lean
 Revision d8a83e95f2784780115951f4e26343f0de305676. Apache-2.0.
-See license/openai-math.txt. This excerpt changes the module boundary,
+See the root LICENSE. This excerpt changes the module boundary,
 namespace and imports and selects the finite matrix-unit construction.
 -/
 module
