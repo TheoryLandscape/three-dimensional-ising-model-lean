@@ -1,6 +1,6 @@
 name = "three_dimensional_ising_model_lean"
 version = "0.1.0"
-defaultTargets = ["IsingI", "UniqueCFT"]
+defaultTargets = ["IsingI", "UniqueCFT", "StressTensor"]
 
 [[require]]
 name = "mathlib"
@@ -16,7 +16,7 @@ subDir = "."
 [[require]]
 name = "three_dimensional_ising_model"
 git = "https://github.com/TheoryLandscape/three-dimensional-ising-model.git"
-rev = "b0f8f6bde4bb6f4f52c6f8f40a605cdbad8f9c8a"
+rev = "eab1aaf83352b7f31cd5796781e68661aed72c93"
 
 [[lean_lib]]
 name = "Code"
@@ -100,6 +100,13 @@ leanOptions.warningAsError = true
 [[lean_lib]]
 name = "UniqueCFT"
 globs = ["UniqueCFT.+"]
+leanOptions.autoImplicit = false
+leanOptions.relaxedAutoImplicit = false
+leanOptions.warningAsError = true
+
+[[lean_lib]]
+name = "StressTensor"
+globs = ["StressTensor", "StressTensor.+"]
 leanOptions.autoImplicit = false
 leanOptions.relaxedAutoImplicit = false
 leanOptions.warningAsError = true
