@@ -1,6 +1,7 @@
 import Lean.Elab.Command
 import Lean.Util.CollectAxioms
 import Lean.Util.Sorry
+import IsingI.Gibbs.Main
 import IsingI.Comparator.MagnetizationField
 import IsingI.Comparator.StatisticalMechanics
 import UniqueCFT.Comparator.Unique
@@ -68,8 +69,17 @@ end QFTModel.Ising3D.QuantumFieldTheory.MagnetizationField
 -- QFTModel/Ising3D/StatisticalMechanics/Challenge.lean
 namespace QFTModel.Ising3D.StatisticalMechanics
 
-open Filter
+open Filter MeasureTheory
 open scoped Topology
+
+example :
+    ∃! ν : ProbabilityMeasure SpinConfiguration, IsFreeBoundaryState criticalBeta ν :=
+  @_root_.QFTModel.Ising3D.StatisticalMechanics.exists_unique_critical_free_state
+
+example :
+    ∃ ν : CriticalState, IsTranslationInvariant ν.val ∧
+      ∀ μ : ProbabilityMeasure SpinConfiguration, IsGibbsState criticalBeta μ ↔ μ = ν.val :=
+  @_root_.QFTModel.Ising3D.StatisticalMechanics.exists_unique_critical_gibbs_state
 
 example (ν : CriticalState) :
     ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ r : ℕ, 1 ≤ r →
@@ -253,89 +263,21 @@ example (ν : CriticalState) :
 
 end QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.Probability.Sparse
 
--- QFTModel/Ising3D/QuantumFieldTheory/StressEnergyTensor/RealTime/Generation/Challenge.lean
-namespace QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.RealTime.Generation
-
-open QFTInfra.Foundation QFTInfra.WightmanAxiom
-
-example (ν : CriticalState) (z : ℝ → NormalizationFactor)
-    (μ : FieldLaw) (R : WightmanFamily 2) (Δ : ℝ) (h : IsMagneticCFTLimit ν z μ R Δ)
-    (ℓ : ℝ × ℝ) (hD : 0 < ℓ.1) (hF : 0 < ℓ.2) (T : StressInsertion) (C : ℝ)
-    (hC : 0 < C) (hT : IsStressEnergyTensor ν z μ Δ ℓ T C) :
-    ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H) (_ : CompleteSpace H)
-      (J : JointField 2 H Label) (W : JointDistribution 2 Label)
-      (M : Set (Point 2) → VonNeumannAlgebra H),
-      Realizes R Δ T.kernel J W M ∧
-        ∃ Γ : H ≃ₗᵢ[ℂ] H, GeneratesEvenTheory J Γ M :=
-  @_root_.QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.RealTime.Generation.exists_even_stress_generation ν z μ R Δ h ℓ hD hF T C hC hT
-
-end QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.RealTime.Generation
-
--- QFTModel/Ising3D/QuantumFieldTheory/StressEnergyTensor/RealTime/OperatorProduct/Challenge.lean
-namespace QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.RealTime.OperatorProduct
-
-open QFTInfra.Foundation QFTInfra.WightmanAxiom
-
-example (ν : CriticalState) (z : ℝ → NormalizationFactor)
-    (μ : FieldLaw) (R : WightmanFamily 2) (Δ : ℝ) (h : IsMagneticCFTLimit ν z μ R Δ)
-    (ℓ : ℝ × ℝ) (hD : 0 < ℓ.1) (hF : 0 < ℓ.2) (T : StressInsertion) (C : ℝ)
-    (hC : 0 < C) (hT : IsStressEnergyTensor ν z μ Δ ℓ T C) :
-    ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H) (_ : CompleteSpace H)
-      (J : JointField 2 H Label) (W : JointDistribution 2 Label)
-      (M : Set (Point 2) → VonNeumannAlgebra H),
-      Realizes R Δ T.kernel J W M ∧ ForEveryBackground J Δ C :=
-  @_root_.QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.RealTime.OperatorProduct.exists_joint_stress_ope ν z μ R Δ h ℓ hD hF T C hC hT
-
-end QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.RealTime.OperatorProduct
-
--- QFTModel/Ising3D/QuantumFieldTheory/StressEnergyTensor/RealTime/PrimaryField/Challenge.lean
-namespace QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.RealTime.PrimaryField
-
-open QFTInfra.Foundation QFTInfra.WightmanAxiom
-
-example (ν : CriticalState) (z : ℝ → NormalizationFactor)
-    (μ : FieldLaw) (R : WightmanFamily 2) (Δ : ℝ) (h : IsMagneticCFTLimit ν z μ R Δ)
-    (ℓ : ℝ × ℝ) (hD : 0 < ℓ.1) (hF : 0 < ℓ.2) (T : StressInsertion) (C : ℝ)
-    (hC : 0 < C) (hT : IsStressEnergyTensor ν z μ Δ ℓ T C) :
-    ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H) (_ : CompleteSpace H)
-      (J : JointField 2 H Label) (W : JointDistribution 2 Label)
-      (M : Set (Point 2) → VonNeumannAlgebra H),
-      Realizes R Δ T.kernel J W M ∧ NoHigherSpin J Δ :=
-  @_root_.QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.RealTime.PrimaryField.exists_no_higher_spin_currents ν z μ R Δ h ℓ hD hF T C hC hT
-
-end QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.RealTime.PrimaryField
-
--- QFTModel/Ising3D/QuantumFieldTheory/StressEnergyTensor/RealTime/Ward/Challenge.lean
-namespace QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.RealTime.Ward
-
-open QFTInfra.Foundation QFTInfra.WightmanAxiom
-
-example (ν : CriticalState) (z : ℝ → NormalizationFactor)
-    (μ : FieldLaw) (R : WightmanFamily 2) (Δ : ℝ) (h : IsMagneticCFTLimit ν z μ R Δ)
-    (ℓ : ℝ × ℝ) (hD : 0 < ℓ.1) (hF : 0 < ℓ.2) (T : StressInsertion) (C : ℝ)
-    (hC : 0 < C) (hT : IsStressEnergyTensor ν z μ Δ ℓ T C) :
-    ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H) (_ : CompleteSpace H)
-      (J : JointField 2 H Label) (W : JointDistribution 2 Label)
-      (M : Set (Point 2) → VonNeumannAlgebra H),
-      Realizes R Δ T.kernel J W M ∧ ActsOnLocalFields J M Δ :=
-  @_root_.QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.RealTime.Ward.exists_local_conformal_ward ν z μ R Δ h ℓ hD hF T C hC hT
-
-end QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.RealTime.Ward
-
 -- QFTModel/Ising3D/QuantumFieldTheory/StressEnergyTensor/RealTime/Challenge.lean
 namespace QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.RealTime
 
 open QFTInfra.Foundation QFTInfra.WightmanAxiom
 
 example (ν : CriticalState) (z : ℝ → NormalizationFactor)
-    (μ : FieldLaw) (R : WightmanFamily 2) (Δ : ℝ) (h : IsMagneticCFTLimit ν z μ R Δ)
-    (ℓ : ℝ × ℝ) (hD : 0 < ℓ.1) (hF : 0 < ℓ.2) (T : StressInsertion) (C : ℝ)
-    (hC : 0 < C) (hT : IsStressEnergyTensor ν z μ Δ ℓ T C) :
+    (μ : FieldLaw) (R : WightmanFamily 2) (Δ : ℝ) (h : IsMagneticCFTLimit ν z μ R Δ) :
     ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H) (_ : CompleteSpace H)
       (J : JointField 2 H Label) (W : JointDistribution 2 Label)
-      (M : Set (Point 2) → VonNeumannAlgebra H),
-      Realizes R Δ T.kernel J W M ∧ UniqueLocalTensor J M Δ :=
-  @_root_.QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.RealTime.exists_intrinsic_stress_tensor ν z μ R Δ h ℓ hD hF T C hC hT
+      (M : Set (Point 2) → VonNeumannAlgebra H) (K : SeparatedKernel Label),
+      (∃! ℓ : ℝ × ℝ, 0 < ℓ.1 ∧ 0 < ℓ.2 ∧
+        ∃ (T : StressInsertion) (C : ℝ), 0 < C ∧ IsStressEnergyTensor ν z μ Δ ℓ T C) ∧
+      ∀ (ℓ : ℝ × ℝ) (T : StressInsertion) (C : ℝ), 0 < ℓ.1 → 0 < ℓ.2 → 0 < C →
+        IsStressEnergyTensor ν z μ Δ ℓ T C → IsJointStressTheory R Δ T C J W M K :=
+  @_root_.QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.RealTime.exists_joint_stress_tensor ν z μ R Δ h
 
 end QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.RealTime
 
@@ -453,6 +395,10 @@ run_cmd do
       `IsingI.Comparator.MagnetizationField),
     (`QFTModel.Ising3D.QuantumFieldTheory.MagnetizationField.every_subsequential_limit_is_non_gaussian_qft,
       `IsingI.Comparator.MagnetizationField),
+    (`QFTModel.Ising3D.StatisticalMechanics.exists_unique_critical_free_state,
+      `IsingI.Gibbs.Main),
+    (`QFTModel.Ising3D.StatisticalMechanics.exists_unique_critical_gibbs_state,
+      `IsingI.Gibbs.Main),
     (`QFTModel.Ising3D.StatisticalMechanics.square_bubble,
       `IsingI.Comparator.StatisticalMechanics),
     (`QFTModel.Ising3D.StatisticalMechanics.four_point_comparison,
@@ -477,16 +423,8 @@ run_cmd do
       `StressTensor.IsingIII.Score.Entropy.Main),
     (`QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.Probability.Sparse.exists_sparse_template,
       `StressTensor.IsingIII.Score.Sparse.Main),
-    (`QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.RealTime.Generation.exists_even_stress_generation,
-      `StressTensor.IsingIII.Generation.Main),
-    (`QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.RealTime.OperatorProduct.exists_joint_stress_ope,
-      `StressTensor.IsingIII.OPE.Buffered.Observation.Main),
-    (`QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.RealTime.PrimaryField.exists_no_higher_spin_currents,
-      `StressTensor.IsingIII.PrimaryField.Main),
-    (`QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.RealTime.Ward.exists_local_conformal_ward,
-      `StressTensor.IsingIII.WardCharge.Observable.Local.Main),
-    (`QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.RealTime.exists_intrinsic_stress_tensor,
-      `StressTensor.IsingIII.FieldIdentity.Intrinsic),
+    (`QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.RealTime.exists_joint_stress_tensor,
+      `StressTensor.IsingIII.Assembly.Theorem),
     (`QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.ThreePoint.Wick.Decomposition.stress_wick_decomposition,
       `StressTensor.IsingIII.TTT.Wick.Decomposition),
     (`QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.exists_stress_energy_tensor,
@@ -499,6 +437,19 @@ run_cmd do
       `StressTensor.IsingIII.Conservation.LocalConservation),
     (`QFTModel.Ising3D.StatisticalMechanics.Transfer.finite_transfer_rigidity,
       `StressTensor.IsingIII.Conservation.Transfer),
+    -- The five separate real-time proofs remain available.
+    (`QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.RealTime.Generation.exists_even_stress_generation,
+      `StressTensor.IsingIII.Generation.Main),
+    (`QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.RealTime.OperatorProduct.exists_joint_stress_ope,
+      `StressTensor.IsingIII.OPE.Buffered.Observation.Main),
+    (`QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.RealTime.PrimaryField.exists_no_higher_spin_currents,
+      `StressTensor.IsingIII.PrimaryField.Main),
+    (`QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.RealTime.Ward.exists_local_conformal_ward,
+      `StressTensor.IsingIII.WardCharge.Observable.Local.Main),
+    (`QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.RealTime.exists_intrinsic_stress_tensor,
+      `StressTensor.IsingIII.FieldIdentity.Intrinsic),
+    (`QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.RealTime.IsJointStressTheory.components,
+      `StressTensor.IsingIII.Assembly.Theorem),
     (`StressTensor.IsingIII.Assembly.from_critical,
       `StressTensor.IsingIII.Assembly.Main),
     (`StressTensor.IsingIII.Assembly.exists_critical,
@@ -543,4 +494,4 @@ run_cmd do
     for ax in (← collectAxioms name) do
       unless allowed.contains ax do throwError "Unexpected axiom {ax} in {name}"
     IO.println s!"Checked {name} in {actual}"
-  IO.println "Checked all 29 statement types and 16 further proof terms."
+  IO.println "Checked all 27 statement types and 22 further proof terms."

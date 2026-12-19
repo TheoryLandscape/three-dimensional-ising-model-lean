@@ -9,6 +9,7 @@ public import StressTensor.IsingIII.Assembly.Main
 public import StressTensor.IsingIII.Assembly.Realization
 public import StressTensor.IsingIII.Assembly.Representation
 public import StressTensor.IsingIII.Assembly.Separated
+public import StressTensor.IsingIII.Assembly.Theorem
 public import StressTensor.IsingIII.Conservation.LocalConservation
 public import StressTensor.IsingIII.Conservation.Scaling
 public import StressTensor.IsingIII.Conservation.Transfer
