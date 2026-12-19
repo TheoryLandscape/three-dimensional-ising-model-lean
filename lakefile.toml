@@ -16,7 +16,7 @@ subDir = "."
 [[require]]
 name = "three_dimensional_ising_model"
 git = "https://github.com/TheoryLandscape/three-dimensional-ising-model.git"
-rev = "eab1aaf83352b7f31cd5796781e68661aed72c93"
+rev = "3e2df4895d05ff470f5272504d0e206683dd1d74"
 
 [[lean_lib]]
 name = "Code"

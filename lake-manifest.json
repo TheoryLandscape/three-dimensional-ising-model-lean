@@ -7,10 +7,10 @@
       "type": "git",
       "subDir": null,
       "scope": "",
-      "rev": "eab1aaf83352b7f31cd5796781e68661aed72c93",
+      "rev": "3e2df4895d05ff470f5272504d0e206683dd1d74",
       "name": "three_dimensional_ising_model",
       "manifestFile": "lake-manifest.json",
-      "inputRev": "eab1aaf83352b7f31cd5796781e68661aed72c93",
+      "inputRev": "3e2df4895d05ff470f5272504d0e206683dd1d74",
       "inherited": false,
       "configFile": "lakefile.toml"
     },
